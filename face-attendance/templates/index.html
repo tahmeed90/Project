@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <p class="eyebrow">Overview · {{ recent|length and "today" or "no activity yet" }}</p>
+    <h1>Attendance dashboard</h1>
+  </div>
+  <a href="/attendance" class="btn btn-primary">Take attendance →</a>
+</header>
+
+{% if not face_lib_available %}
+<div class="alert alert-warn">
+  <strong>Heads up:</strong> the <code>face_recognition</code> library isn't installed on the server yet.
+  Recognition and registration will not work until you run <code>pip install -r requirements.txt</code>.
+</div>
+{% endif %}
+
+<section class="stat-grid">
+  <div class="stat-card">
+    <span class="stat-label">Registered students</span>
+    <span class="stat-value">{{ total_students }}</span>
+  </div>
+  <div class="stat-card stat-card--ok">
+    <span class="stat-label">Present today</span>
+    <span class="stat-value">{{ present_today }}</span>
+  </div>
+  <div class="stat-card stat-card--ok">
+    <span class="stat-label">On time</span>
+    <span class="stat-value">{{ on_time_today }}</span>
+  </div>
+  <div class="stat-card stat-card--late">
+    <span class="stat-label">Late</span>
+    <span class="stat-value">{{ late_today }}</span>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>Recent check-ins</h2>
+    <a href="/attendance" class="link">Open live scanner</a>
+  </div>
+  {% if recent|length == 0 %}
+  <div class="empty-state">
+    <p>No one has checked in today.</p>
+    <p class="empty-sub">Open the live scanner and let students face the camera to mark attendance.</p>
+  </div>
+  {% else %}
+  <table class="table">
+    <thead>
+      <tr><th>Name</th><th>Time</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      {% for r in recent %}
+      <tr>
+        <td>{{ r['name'] }}</td>
+        <td class="mono">{{ r['time_in'] }}</td>
+        <td><span class="badge {{ 'badge-ok' if r['status'] == 'On Time' else 'badge-late' }}">{{ r['status'] }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</section>
+{% endblock %}

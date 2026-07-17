@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Face Attendance{% endblock %} · Sentinel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M20 8V5.5A1.5 1.5 0 0 0 18.5 4H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M4 16v2.5A1.5 1.5 0 0 0 5.5 20H8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="12" cy="11" r="2.6" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M8 16.2c.9-1.6 2.3-2.4 4-2.4s3.1.8 4 2.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-name">Sentinel<b>.</b></span>
+    </div>
+    <nav class="nav">
+      <a href="/" class="nav-link {{ 'active' if active == 'dashboard' else '' }}">
+        <span class="nav-index">01</span> Dashboard
+      </a>
+      <a href="/attendance" class="nav-link {{ 'active' if active == 'attendance' else '' }}">
+        <span class="nav-index">02</span> Take attendance
+      </a>
+      <a href="/register" class="nav-link {{ 'active' if active == 'register' else '' }}">
+        <span class="nav-index">03</span> Register student
+      </a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="status-pill">
+        <span class="dot"></span> Camera-based recognition
+      </div>
+    </div>
+  </aside>
+  <main class="main">
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% block scripts %}{% endblock %}
+</body>
+</html>

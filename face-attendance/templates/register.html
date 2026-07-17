@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Register student{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <p class="eyebrow">Enrollment</p>
+    <h1>Register a new student</h1>
+  </div>
+</header>
+
+{% if not face_lib_available %}
+<div class="alert alert-warn">
+  <strong>Heads up:</strong> the <code>face_recognition</code> library isn't installed on the server yet.
+  Install dependencies first — see <code>requirements.txt</code>.
+</div>
+{% endif %}
+
+<section class="register-grid">
+  <div class="camera-card">
+    <div class="camera-frame" id="cameraFrame">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="canvas" hidden></canvas>
+      <div class="reticle">
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner bl"></span><span class="corner br"></span>
+      </div>
+      <div class="camera-overlay-msg" id="cameraMsg">Starting camera…</div>
+    </div>
+    <div class="camera-controls">
+      <button class="btn btn-ghost" id="retakeBtn" type="button" hidden>Retake</button>
+      <button class="btn btn-primary" id="captureBtn" type="button">Capture face</button>
+    </div>
+  </div>
+
+  <form class="form-card" id="registerForm">
+    <h2>Student details</h2>
+    <label class="field">
+      <span>Full name</span>
+      <input type="text" id="nameInput" name="name" placeholder="e.g. S. Mohammed Tahmeed" required>
+    </label>
+    <label class="field">
+      <span>Roll number <em>(optional)</em></span>
+      <input type="text" id="rollInput" name="roll_no" placeholder="e.g. 21CS045">
+    </label>
+    <p class="hint">Face the camera directly with good lighting, then hit <b>Capture face</b> before saving. Only one face should be in frame.</p>
+    <button class="btn btn-primary btn-block" id="saveBtn" type="submit" disabled>Save student</button>
+    <div id="formMessage" class="form-message" hidden></div>
+  </form>
+</section>
+
+<section class="panel student-list-card">
+  <div class="panel-head">
+    <h2>Registered students</h2>
+    <span class="mono muted" id="studentCount">0</span>
+  </div>
+  <div id="studentList" class="student-list">
+    <div class="empty-state">
+      <p>Loading students…</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/register.js') }}"></script>
+{% endblock %}

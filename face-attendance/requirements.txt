@@ -1,0 +1,20 @@
+Flask==3.0.3
+numpy==1.26.4
+Pillow==10.4.0
+click
+
+# --- face_recognition / dlib ---
+# On Windows, "pip install dlib" tries to compile from source (needs CMake +
+# a C++ compiler). Two ways to get it installed instead:
+#
+#   OPTION A (Python 3.10-3.12, or any OS with a build toolchain):
+#     pip install dlib face_recognition
+#     (standard install, see README)
+#
+#   OPTION B (Python 3.13/3.14, or if compiling dlib fails):
+#     pip install "setuptools<81"
+#     pip install dlib-bin
+#     pip install face_recognition_models
+#     pip install --no-deps face_recognition
+#
+# See README.md for the full explanation.
